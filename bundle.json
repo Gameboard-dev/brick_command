@@ -1,0 +1,38 @@
+{
+	"type": "Mod",
+	"id": "00000000-0000-0000-0000-000000000000",
+	"modId": "brick_command",
+	"name": "Brick Command",
+	"version": "1.0.0",
+	"galleryVersion": 0,
+	"tags": [],
+	"authors": [
+		{
+			"id": "2ae136fb-e4e6-45a8-ab40-8f89c8825b06",
+			"name": "Gameboard"
+		}
+	],
+	"createdAt": "2026.12.23-21.53.44",
+	"updatedAt": "2026.12.23-21.53.44",
+	"description": "",
+	"color":
+	{
+		"r": 1,
+		"g": 1,
+		"b": 1,
+		"a": 1
+	},
+	"dependencies": [
+		{
+			"id": "00000000-0000-0000-0000-000000000000",
+			"modId": "base",
+			"name": "Brickadia",
+			"version": ">=0.4.0",
+			"type": "Required",
+			"order": "After",
+			"bAutoDetected": false
+		}
+	],
+	"gameVersion": "CL18384",
+	"aiDisclosure": "Unset"
+}

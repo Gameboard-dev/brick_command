@@ -1,0 +1,8 @@
+{
+	"brickadia-luau.diagnostics.workspace": true,
+	"explorer.fileNesting.enabled": true,
+	"explorer.fileNesting.patterns": {
+		"server.luau": "*.luau",
+		"define.luau": "*.luau"
+	}
+}
