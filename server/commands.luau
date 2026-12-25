@@ -1,12 +1,14 @@
-const ERROR = require("./error")
+const ERROR = require("../shared/error")
 const METADATA = require("../shared/metadata")
+const LOCATOR = require("./locator")
 const PLACER = require("./placer")
 const PLAYER = require("./player")
 const TYPE = require("../shared/types")
 
 --- What each command does, by its ID.
-const COMMANDS: { [string]: TYPE.CommandHandler } = {
-	[METADATA.COMMAND_ID] = PLACER.placeBrick,
+const COMMAND_HANDLERS: { [string]: TYPE.CommandHandler } = {
+	[METADATA.COMMANDS.Brick.ID] = PLACER.placeBrick,
+	[METADATA.COMMANDS.GetPlayerPosition.ID] = LOCATOR.sendPosition,
 }
 
 local function getCommand(id: string): ChatCommandType
@@ -36,15 +38,13 @@ local function registerCommand(id: string, handler: TYPE.CommandHandler): ()
 	end)
 end
 
---- Registers every command in `COMMANDS`.
+--- Registers every command in `COMMAND_HANDLERS`.
 local function registerAll(): ()
-	for id, handler in COMMANDS do
+	for id, handler in COMMAND_HANDLERS do
 		registerCommand(id, handler)
 	end
 end
 
-const COMMAND = table.freeze({
+return table.freeze({
 	registerAll = registerAll,
 })
-
-return COMMAND

@@ -1,2 +1,1 @@
-const COMMAND = require("./command")
-COMMAND.registerAll()
+require("./commands").registerAll()

@@ -3,6 +3,14 @@
 --- Every key of `PERMISSIONS` in `./shared/permission.luau`. 
 export type PermissionName = "PlaceBricks"
 
+--- How a command is named.
+export type CommandMetadata = {
+	--- What players type after `/`.
+	read NAME: string,
+	--- The unique ID that `./define` creates the command with, and `./server` finds it by.
+	read ID: string,
+}
+
 --- Runs when a command is used. `caller` is `nil` for the server console, and `arguments` is the text after the command's name.
 export type CommandHandler = (caller: Player?, arguments: string) -> ()
 

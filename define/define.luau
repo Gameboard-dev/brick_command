@@ -1,23 +1,30 @@
+const DEFAULTS = require("../shared/defaults")
 const METADATA = require("../shared/metadata")
+const PARSER = require("../shared/parser")
 const PERMISSION = require("../shared/permission")
 
 --- Shown by `/help`.
 const BRICK_HELP = table.concat({
-	"Place a new brick.",
-	` /{METADATA.COMMAND_NAME}`,
-	'      position=(0, 0, 0)',
-	'      id="/procedural/default_brick"',
-	"      size=(10, 20, 6)",
-	"      color=(255, 0, 0)",
-	'      orientation="Z_Positive_90"',
+	"Place a new brick. Anything you leave off has the value shown here.",
+	` /{METADATA.COMMANDS.Brick.NAME}`,
+	PARSER.toHelp(DEFAULTS.BRICK_PLACEMENT :: any),
 }, "\n")
 
---- Typed here because the type checker can't compare permissions inside `Define`.
-const PLACE_BRICKS: Permission = PERMISSION.PlaceBricks
-
-Content.ChatCommand.Define(METADATA.COMMAND_ID, {
-	name = METADATA.COMMAND_NAME,
+Content.ChatCommand.Define(METADATA.COMMANDS.Brick.ID, {
+	name = METADATA.COMMANDS.Brick.NAME,
 	description = BRICK_HELP,
-	permissions = { PLACE_BRICKS },
-	rawArgs = true, -- Read by `./server/parser.luau`.
+	permissions = { PERMISSION.PlaceBricks :: Permission },
+	rawArgs = true, -- Read by `./shared/parser.luau`.
+})
+
+--- Shown by `/help`.
+const GET_PLAYER_POSITION_HELP = table.concat({
+	`Show where you are, or where another player is.`,
+	` /{METADATA.COMMANDS.GetPlayerPosition.NAME} player="Name"`,
+}, "\n")
+
+Content.ChatCommand.Define(METADATA.COMMANDS.GetPlayerPosition.ID, {
+	name = METADATA.COMMANDS.GetPlayerPosition.NAME,
+	description = GET_PLAYER_POSITION_HELP,
+	rawArgs = true, -- Read by `./shared/parser.luau`.
 })

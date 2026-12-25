@@ -1,5 +1,5 @@
 -- Reads the arguments typed after a command, such as `size=(10, 20, 6) id="/procedural/default_brick"`,
--- and turns the text of each one into a value.
+-- and turns the text of each one into a value. Also writes arguments that way, for the help text.
 
 const ERROR = require("./error")
 const PATTERN = require("./pattern")
@@ -38,23 +38,27 @@ local function toOrientation(id: string): Orientation
 	return assert((Enum.Orientation :: any)[id], ERROR.UnknownOrientation:format(id))
 end
 
---- What turns the text of an argument into its value by type.
-const READERS: { [string]: (input: string) -> any } = {
-	[typeof("")] = tostring,
-	[typeof(Vector3i.zero)] = toVector,
-	[typeof(ByteColor.white)] = toColor,
-	[typeof(Enum.Orientation.Z_Positive_0)] = toOrientation,
-}
+--- What turns the text of an argument into a value, by the type of its default.
+--- This is a function because `./define` has no `Vector3i`, `ByteColor` or `Enum`.
+local function getReaders(): { [string]: (input: string) -> any }
+	return {
+		[typeof("")] = tostring,
+		[typeof(Vector3i.zero)] = toVector,
+		[typeof(ByteColor.white)] = toColor,
+		[typeof(Enum.Orientation.Z_Positive_0)] = toOrientation,
+	}
+end
 
 --- Reads arguments typed in any order. Any that are left off keep their default.
---- @param defaults | The default of every argument the command has, by name. Each argument is read as the type of its default.
+--- @param defaults | The default for every argument the command has, by name. Each argument is read as the type of its default.
 local function read<Arguments>(input: string, defaults: Arguments): Arguments
 	const arguments = table.clone(defaults :: any)
+	const readers = getReaders()
 	local unread = input
 	for _, pattern in { PATTERN.QUOTED_ARGUMENT, PATTERN.BRACKETED_ARGUMENT } do
 		for name, value in unread:gmatch(pattern) do
 			const default = assert(arguments[name], ERROR.UnknownArgument:format(name))
-			const reader = assert(READERS[typeof(default)], ERROR.UnreadableType:format(name, typeof(default)))
+			const reader = assert(readers[typeof(default)], ERROR.UnreadableType:format(name, typeof(default)))
 			arguments[name] = reader(value)
 		end
 		unread = unread:gsub(pattern, "")
@@ -66,8 +70,22 @@ local function read<Arguments>(input: string, defaults: Arguments): Arguments
 	return arguments
 end
 
+--- Writes arguments the way players write them
+--- such as `size=(10, 20, 6)` each on its own line 
+--- in ascending order.
+local function toHelp(arguments: { [string]: string | { number } }): string
+	const lines: { string } = {}
+	for name, value in arguments do
+		const text = if type(value) == "table" then `({table.concat(value, ", ")})` else `"{value}"`
+		table.insert(lines, `      {name}={text}`)
+	end
+	table.sort(lines)
+	return table.concat(lines, "\n")
+end
+
 const PARSER = table.freeze({
 	read = read,
+	toHelp = toHelp,
 })
 
 return PARSER

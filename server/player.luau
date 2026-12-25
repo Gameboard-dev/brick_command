@@ -1,5 +1,5 @@
-const ERROR = require("./error")
-const PATTERN = require("./pattern")
+const ERROR = require("../shared/error")
+const PATTERN = require("../shared/pattern")
 const _PERMISSION = require("../shared/permission")
 
 --- Asserts that a `Player` `Character` exists
@@ -13,12 +13,15 @@ end
 
 --- Sends an error message to a `Player`, without its location in the code.
 local function SendMessage(p: Player, message: string): ()
-	p:Message((message:gsub(PATTERN.CODE_LOCATION, "")))
+	local cleaned = (message:gsub(PATTERN.CODE_LOCATION, ""))
+	p:Message(cleaned)
 end
 
---- Returns the coordinates of a `Character`.
-local function getPosition(c: Character): Vector3
-	return c.position
+--- Returns where a `Player` is, in the grid units that bricks are placed with (`10 = 1 stud`, `4 = 1 plate`).
+local function getPosition(p: Player): Vector3i
+	const character = assert(p.character, ERROR.NotSpawned:format(p.displayName))
+	const grid = assert(Game.globalGrid, ERROR.NoGrid)
+	return grid:ToLocal(character.position):Round()
 end
 
 const PLAYER = table.freeze({

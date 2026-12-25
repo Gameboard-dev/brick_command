@@ -1,5 +1,5 @@
-const ERROR = require("./error")
-const PATTERN = require("./pattern")
+const ERROR = require("../shared/error")
+const PATTERN = require("../shared/pattern")
 const TYPES = require("../shared/types")
 
 --- Finds a `BrickAsset` by ID. One that starts with `/` is one of the game's own bricks.

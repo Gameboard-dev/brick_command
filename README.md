@@ -1,6 +1,6 @@
 # Brick Command
 
-A mod for [Brickadia](https://brickadia.com) that adds a chat command that places a single brick. Made for Brickadia EA4 (CL18384).
+A mod for [Brickadia](https://brickadia.com) that adds a chat command that places a single brick, and one that shows where a player is. Made for Brickadia EA4 (CL18384).
 
 ## Installation
 
@@ -27,43 +27,54 @@ You need permission to place bricks (`BR.Permission.Building.Placer.PlaceBricks`
 
 If the brick cannot be placed, a message that only you can see tells you why.
 
+```
+/getPlayerPosition
+/getPlayerPosition player="Name"
+```
+
+Shows where you are, or where another player is, such as `Name is at position=(120, -40, 16)`. The position can be copied into `/brick`. Part of a name is enough, and anyone can use this command.
+
 ## Development
 
 | File                      | What it does                           |
 | ------------------------- | -------------------------------------- |
-| `shared/metadata.luau`    | Has the ID of each command.            |
+| `shared/metadata.luau`    | Has the name and ID of each command.   |
+| `shared/defaults.luau`    | Has the default arguments of commands. |
 | `shared/types.luau`       | Has every type the mod declares.       |
 | `shared/permission.luau`  | Has the permissions commands need.     |
-| `define/define.luau`      | Defines the command and its help text. |
+| `shared/parser.luau`      | Reads the arguments a player types.    |
+| `shared/pattern.luau`     | Has every string pattern.              |
+| `shared/error.luau`       | Has error messages.                    |
+| `define/define.luau`      | Defines the commands and their help.   |
 | `server/server.luau`      | Starts the mod.                        |
-| `server/command.luau`     | Lists what each command does.          |
-| `server/parser.luau`      | Reads the arguments a player types.    |
-| `server/pattern.luau`     | Has every string pattern.              |
+| `server/commands.luau`    | Lists what each command does.          |
 | `server/player.luau`      | Handles Player methods.                |
 | `server/brick.luau`       | Creates a new brick.                   |
 | `server/placer.luau`      | Places the brick                       |
+| `server/locator.luau`     | Tells players where a player is.       |
 | `server/transaction.luau` | Wraps the Transaction system.          |
-| `server/error.luau`       | Has error messages.                    |
 
 After changing a file, run `br.Content.Reload` in the game's console.
 
 ### Adding a command
 
-1. Add its ID to `shared/metadata.luau`.
+1. Add its name to `COMMANDS` in `shared/metadata.luau`.
 2. Define it in `define/define.luau`, with an example in its help text.
-3. Write its handler in `./server`, with its arguments and their defaults next to it, like `DEFAULT` in `server/placer.luau`. For an argument of a new type, add a reader to `READERS` in `server/parser.luau`.
-4. Add its handler to `COMMANDS` in `server/command.luau`:
+3. Add its arguments and their defaults to `shared/defaults.luau`, and write its handler in `./server`. For an argument of a new type, add a reader to `getReaders` in `shared/parser.luau`.
+4. Add its handler to `COMMAND_HANDLERS` in `server/commands.luau`:
 
 ```luau
-const COMMANDS: { [string]: TYPE.CommandHandler } = {
-	[METADATA.COMMAND_ID] = PLACER.placeBrick,
-	[METADATA.MY_COMMAND_ID] = MODULE.myFunction,
+const COMMAND_HANDLERS: { [string]: TYPE.CommandHandler } = {
+	[METADATA.COMMANDS.Brick.ID] = PLACER.placeBrick,
+	[METADATA.COMMANDS.MyCommand.ID] = MODULE.myFunction,
 }
 ```
 
+5. Reload the world. `br.Content.Reload` can't add or remove commands.
+
 Set `rawArgs = true` in its definition. The function gets the player, or `nil` if the server console used the command, and the text typed after the command, which `PARSER.read` can read. If the command needs a player, start with `PLAYER.isValid`.
 
-To stop the command and tell the player why, use `assert` with a message from `server/error.luau`.
+To stop the command and tell the player why, use `assert` with a message from `shared/error.luau`.
 
 ### Translations
 

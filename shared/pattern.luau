@@ -34,7 +34,7 @@ const PATTERN = table.freeze({
 	SPACED_COMMA_SEPARATOR = anyOf(SPACE, ","),
 	--- Matches a `/` at the start of the text.
 	LEADING_SLASH = `{START}/`,
-	--- Matches what `assert` puts before an error message e.g., "brick_command/server/parser.luau:22: ".
+	--- Matches what `assert` puts before an error message e.g., "brick_command/shared/parser.luau:22: ".
 	CODE_LOCATION = `{START}{CHARACTERS}:{DIGITS}: `,
 })
 

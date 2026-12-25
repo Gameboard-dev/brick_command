@@ -1,4 +1,4 @@
-const ERROR = require("./error")
+const ERROR = require("../shared/error")
 const TYPES = require("../shared/types")
 
 -- Wraps a single `Transaction` so that it can be written as a method chain.

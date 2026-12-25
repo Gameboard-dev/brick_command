@@ -1,21 +1,15 @@
 const BRICK = require("./brick")
-const PARSER = require("./parser")
+const DEFAULTS = require("../shared/defaults")
+const PARSER = require("../shared/parser")
 const PLAYER = require("./player")
 const TRANSACTION = require("./transaction")
 
---- Every argument of `/brick`, with the value it has when a player leaves it off.
-const DEFAULT = {
-	position = Vector3i.zero,
-	id = "/procedural/default_brick",
-	size = Vector3i.zero, -- The brick's normal size.
-	color = ByteColor.white,
-	orientation = Enum.Orientation.Z_Positive_0,
-}
-
 --- Places a new brick in the world as a `Player` using `Transaction:Place`.
 local function placeBrick(caller: Player?, args: string): ()
-	const player: Player = PLAYER.isValid(caller) -- Rejects the server console.
-	const brick = PARSER.read(args, DEFAULT)
+	-- Rejects the server console for simplicity. 
+	-- Brick placements always use the `Transaction` system.
+	const player: Player = PLAYER.isValid(caller) 
+	const brick = PARSER.read(args, DEFAULTS.BRICK_PLACEMENT)
 	TRANSACTION.new()
 		:Place(
 			BRICK.new()
