@@ -19,6 +19,7 @@ export type BrickArguments = {
 	read id: string,
 	read size: Vector3i,
 	read color: ByteColor,
+	read orientation: Orientation,
 }
 
 --- Sets up `Builder` as a method chain, ending with `NewBrick:Build`.
@@ -37,8 +38,8 @@ export type NewBrick = {
 	WithOrientation: (self: NewBrick, orientation: Orientation) -> NewBrick,
 	--- The grid the brick will be on. Without it, that is the world's global grid.
 	WithGrid: (self: NewBrick, grid: Grid) -> NewBrick,
-	--- Returns the distance from the center of the brick to its faces, in grid units, before it is turned.
-	--- It has to come after `NewBrick:WithSize`.
+	--- Returns the distance from the center of the brick to its faces, in grid units, once it is turned.
+	--- It has to come after `NewBrick:WithSize` and `NewBrick:WithOrientation`.
 	GetHalfSize: (self: NewBrick) -> Vector3i,
 	--- Returns what `Transaction:Place` takes: the finished `Builder`, the position and the orientation.
 	Build: (self: NewBrick) -> (Builder, Vector3i, Orientation),

@@ -1,4 +1,5 @@
 const ERROR = require("../shared/error")
+const ORIENTATION = require("./orientation")
 const PATTERN = require("../shared/pattern")
 const TYPES = require("../shared/types")
 
@@ -51,7 +52,7 @@ local function newBrick(): TYPES.NewBrick
 
 		GetHalfSize = function(_self: TYPES.NewBrick): Vector3i
 			const brickType = assert(brick.type, ERROR.NoBrickType)
-			return brickType.halfSize
+			return ORIENTATION.turn(brickType.halfSize, brickOrientation)
 		end,
 
 		Build = function(_self: TYPES.NewBrick): (Builder, Vector3i, Orientation)

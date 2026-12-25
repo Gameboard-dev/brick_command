@@ -21,6 +21,7 @@ const BRICK = table.freeze({
 	id = "/procedural/default_brick",
 	size = vector(0, 0, 0),
 	color = color(255, 255, 255),
+	orientation = orientation("Z_Positive_0"),
 })
 
 const DEFAULTS = table.freeze({
@@ -30,7 +31,7 @@ const DEFAULTS = table.freeze({
 		id = BRICK.id,
 		size = BRICK.size,
 		color = BRICK.color,
-		orientation = orientation("Z_Positive_0"),
+		orientation = BRICK.orientation,
 	}),
 	--- The arguments of `/brickAtAim`.
 	BRICK_AT_AIM = BRICK,

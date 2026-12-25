@@ -15,6 +15,7 @@ local function newBrick(player: Player, arguments: TYPES.BrickArguments): TYPES.
 		:WithAsset(arguments.id)
 		:WithSize(arguments.size)
 		:WithColor(arguments.color)
+		:WithOrientation(arguments.orientation)
 end
 
 --- Places a finished brick in the world as a `Player`, who can undo it.
@@ -31,10 +32,7 @@ local function placeBrick(caller: Player?, args: string): ()
 	-- Brick placements always use the `Transaction` system.
 	const player: Player = PLAYER.isValid(caller) 
 	const arguments = PARSER.read(args, DEFAULTS.BRICK_PLACEMENT)
-	const brick = newBrick(player, arguments)
-		:WithPosition(arguments.position)
-		:WithOrientation(arguments.orientation)
-	place(player, brick)
+	place(player, newBrick(player, arguments):WithPosition(arguments.position))
 end
 
 --- Places a new brick on the surface that a `Player` is looking at.
