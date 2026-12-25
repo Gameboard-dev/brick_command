@@ -8,6 +8,7 @@ const TYPE = require("../shared/types")
 --- What each command does, by its ID.
 const COMMAND_HANDLERS: { [string]: TYPE.CommandHandler } = {
 	[METADATA.COMMANDS.Brick.ID] = PLACER.placeBrick,
+	[METADATA.COMMANDS.BrickAtAim.ID] = PLACER.placeBrickAtAim,
 	[METADATA.COMMANDS.GetPlayerPosition.ID] = LOCATOR.sendPosition,
 }
 

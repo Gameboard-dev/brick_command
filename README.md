@@ -1,6 +1,6 @@
 # Brick Command
 
-A mod for [Brickadia](https://brickadia.com) that adds a chat command that places a single brick, and one that shows where a player is. Made for Brickadia EA4 (CL18384).
+A mod for [Brickadia](https://brickadia.com) that adds a chat command that places a single brick, one that places it where you are looking, and one that shows where a player is. Made for Brickadia EA4 (CL18384).
 
 ## Installation
 
@@ -26,6 +26,13 @@ Every argument is optional, and they can be in any order.
 You need permission to place bricks (`BR.Permission.Building.Placer.PlaceBricks`). The command can't be issued from the server console.
 
 If the brick cannot be placed, a message that only you can see tells you why.
+
+```
+/brickAtAim
+/brickAtAim size=(10, 20, 6) color=(255, 0, 0)
+```
+
+Places a brick on the brick, ground or terrain that you are looking at. If that is a brick on a separate grid, such as a vehicle, the new brick joins that grid. It has the `id`, `size` and `color` arguments of `/brick`, and needs the same permission.
 
 ```
 /getPlayerPosition

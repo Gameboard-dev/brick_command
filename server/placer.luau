@@ -1,7 +1,10 @@
 const BRICK = require("./brick")
 const DEFAULTS = require("../shared/defaults")
+const GRID = require("./grid")
 const PARSER = require("../shared/parser")
 const PLAYER = require("./player")
+const RAYCASTER = require("./raycaster")
+const SURFACE = require("./surface")
 const TRANSACTION = require("./transaction")
 const TYPES = require("../shared/types")
 
@@ -34,8 +37,19 @@ local function placeBrick(caller: Player?, args: string): ()
 	place(player, brick)
 end
 
+--- Places a new brick on the surface that a `Player` is looking at.
+local function placeBrickAtAim(caller: Player?, args: string): ()
+	const player, character = PLAYER.isValid(caller)
+	const brick = newBrick(player, PARSER.read(args, DEFAULTS.BRICK_AT_AIM))
+	const hit = RAYCASTER.findSurface(PLAYER.getAim(character))
+	const grid = GRID.fromHit(hit)
+	const position = SURFACE.getRestingPosition(hit, grid, brick:GetHalfSize())
+	place(player, brick:WithGrid(grid):WithPosition(position))
+end
+
 const PLACER = table.freeze({
 	placeBrick = placeBrick,
+	placeBrickAtAim = placeBrickAtAim,
 })
 
 return PLACER

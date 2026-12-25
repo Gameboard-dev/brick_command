@@ -14,6 +14,7 @@ end
 --- The ID and Name of every command the mod has.
 const COMMANDS = table.freeze({
 	Brick = newCommand("brick"),
+	BrickAtAim = newCommand("brickAtAim"),
 	GetPlayerPosition = newCommand("getPlayerPosition"),
 })
 

@@ -16,15 +16,24 @@ local function orientation(name: string): Orientation
 	return if Enum then (Enum.Orientation :: any)[name] else name :: any
 end
 
+--- The arguments that every command which places a brick has.
+const BRICK = table.freeze({
+	id = "/procedural/default_brick",
+	size = vector(0, 0, 0),
+	color = color(255, 255, 255),
+})
+
 const DEFAULTS = table.freeze({
 	--- The arguments of `/brick`.
 	BRICK_PLACEMENT = table.freeze({
 		position = vector(0, 0, 0),
-		id = "/procedural/default_brick",
-		size = vector(0, 0, 0),
-		color = color(255, 255, 255),
+		id = BRICK.id,
+		size = BRICK.size,
+		color = BRICK.color,
 		orientation = orientation("Z_Positive_0"),
 	}),
+	--- The arguments of `/brickAtAim`.
+	BRICK_AT_AIM = BRICK,
 	--- The arguments of `/getPlayerPosition`.
 	GET_PLAYER_POSITION = table.freeze({
 		player = "",
