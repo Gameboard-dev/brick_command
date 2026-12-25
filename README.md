@@ -49,6 +49,9 @@ Shows where you are, or where another player is, such as `Name is at position=(1
 | `server/server.luau`      | Starts the mod.                        |
 | `server/commands.luau`    | Lists what each command does.          |
 | `server/player.luau`      | Handles Player methods.                |
+| `server/grid.luau`        | Finds the grid that bricks are on.     |
+| `server/raycaster.luau`   | Finds the surface a player looks at.   |
+| `server/surface.luau`     | Rests a brick on a surface.            |
 | `server/brick.luau`       | Creates a new brick.                   |
 | `server/placer.luau`      | Places the brick                       |
 | `server/locator.luau`     | Tells players where a player is.       |

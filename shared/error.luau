@@ -16,6 +16,7 @@ const ERROR = table.freeze({
 	UnknownPlayer = 'There is no player called "%s" on the server.',
 	NotSpawned = "%s has not spawned, so they have no position.",
 	NoGrid = "The world has no grid to place bricks on.",
+	NoSurface = "The raycast found no surface.",
 	Blocked = "Something is in the way.",
 	Untrusted = "You do not have permission to build there.",
 	NotPlaced = "Could not place the brick. %s",
