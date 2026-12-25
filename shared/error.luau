@@ -9,6 +9,7 @@ const ERROR = table.freeze({
 	OutOfRange = "Each number in (%s) has to be from %d to %d.",
 	UnknownOrientation = 'Unknown orientation "%s".',
 	UnknownBrick = 'Unknown brick id "%s".',
+	NoBrickType = "The brick has no size, as it has no brick id yet.",
 	UnsupportedSize = "The brick cannot be made that size.",
 	NoPlayer = "There is no player or the player is absent.",
 	NoOwner = "You have no owner ID, so you cannot place bricks.",

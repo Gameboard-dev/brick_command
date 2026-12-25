@@ -44,6 +44,16 @@ local function newBrick(): TYPES.NewBrick
 			return self
 		end,
 
+		WithGrid = function(self: TYPES.NewBrick, grid: Grid): TYPES.NewBrick
+			brick.grid = grid
+			return self
+		end,
+
+		GetHalfSize = function(_self: TYPES.NewBrick): Vector3i
+			const brickType = assert(brick.type, ERROR.NoBrickType)
+			return brickType.halfSize
+		end,
+
 		Build = function(_self: TYPES.NewBrick): (Builder, Vector3i, Orientation)
 			return brick, brickPosition, brickOrientation
 		end,

@@ -14,6 +14,13 @@ export type CommandMetadata = {
 --- Runs when a command is used. `caller` is `nil` for the server console, and `arguments` is the text after the command's name.
 export type CommandHandler = (caller: Player?, arguments: string) -> ()
 
+--- The arguments that every command which places a brick has.
+export type BrickArguments = {
+	read id: string,
+	read size: Vector3i,
+	read color: ByteColor,
+}
+
 --- Sets up `Builder` as a method chain, ending with `NewBrick:Build`.
 export type NewBrick = {
 	--- Sets the `Player` who owns the brick.
@@ -28,6 +35,11 @@ export type NewBrick = {
 	WithPosition: (self: NewBrick, position: Vector3i) -> NewBrick,
 	--- One of 24 orthogonal orientations of the cube: 6 directions it can face (`X`, `Y` or `Z`, `Positive` or `Negative`), each with 4 90-degree turns (`0`, `90`, `180` or `270` degrees).
 	WithOrientation: (self: NewBrick, orientation: Orientation) -> NewBrick,
+	--- The grid the brick will be on. Without it, that is the world's global grid.
+	WithGrid: (self: NewBrick, grid: Grid) -> NewBrick,
+	--- Returns the distance from the center of the brick to its faces, in grid units, before it is turned.
+	--- It has to come after `NewBrick:WithSize`.
+	GetHalfSize: (self: NewBrick) -> Vector3i,
 	--- Returns what `Transaction:Place` takes: the finished `Builder`, the position and the orientation.
 	Build: (self: NewBrick) -> (Builder, Vector3i, Orientation),
 }
